@@ -1,11 +1,10 @@
 (()=>{
-const button=document.getElementById('musicToggle');
-let ctx=null,master=null,timer=null,next=0,step=0,enabled=false;
-const beat=60/166, tick=beat/2;
-// Original composition: Skybound, 16 bars in D major.
-const melody=[76, 0, 76, 79, 81, 0, 79, 76, 74, 76, 79, 0, 83, 81, 79, 0, 78, 0, 81, 83, 85, 83, 81, 0, 79, 78, 76, 0, 74, 0, 76, 0, 79, 79, 0, 81, 83, 0, 86, 83, 81, 0, 79, 81, 78, 0, 76, 0, 74, 76, 78, 81, 79, 78, 76, 0, 74, 0, 0, 0, 69, 71, 73, 0, 86, 0, 83, 81, 83, 0, 86, 0, 88, 86, 83, 0, 81, 83, 86, 0, 85, 0, 81, 78, 81, 0, 85, 0, 86, 85, 81, 0, 79, 81, 83, 0, 86, 86, 0, 88, 90, 0, 88, 86, 83, 0, 81, 83, 86, 0, 83, 0, 81, 83, 85, 0, 86, 83, 81, 79, 78, 76, 74, 0, 74, 0, 0, 0];
-const roots=[40,43,38,45,43,35,40,45,38,43,45,35,43,40,45,38];
-function tone(n,t,d,type,vol){if(!n)return;const o=ctx.createOscillator(),a=ctx.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(n-69)/12);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(vol,t+.008);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(master);o.start(t);o.stop(t+d+.01);}
-function schedule(){if(!enabled)return;if(next<ctx.currentTime-.25)next=ctx.currentTime+.04;while(next<ctx.currentTime+.12){const i=step%128,b=Math.floor(i/8),r=roots[b];tone(melody[i],next,tick*.88,'square',.085);tone(r+(i%4===3?12:0),next,tick*.85,'triangle',.19);if(b>=8&&melody[i])tone(melody[i]-12,next,tick*.85,'triangle',.055);if(i%2===0){tone(r+12,next,tick*.65,'sawtooth',.035);tone(r+19,next,tick*.65,'square',.025);}if(i%4===0)tone(30,next,.09,'triangle',.16);if(i%4===2)tone(94,next,.035,'square',.025);if(i%2===1)tone(r+24+(i%4===1?7:12),next,tick*.5,'square',.025);step++;next+=tick;}}
-button.addEventListener('click',async()=>{if(button.disabled)return;if(enabled){enabled=false;clearInterval(timer);master.gain.setTargetAtTime(0,ctx.currentTime,.015);button.textContent='Music: Off';button.setAttribute('aria-pressed','false');return;}button.disabled=true;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();master=ctx.createGain();master.gain.value=.45;master.connect(ctx.destination);enabled=true;next=ctx.currentTime+.04;schedule();timer=setInterval(schedule,35);button.textContent='Music: On';button.setAttribute('aria-pressed','true');}catch(e){button.textContent='Music unavailable';}finally{button.disabled=false;}});
+const button=document.getElementById('musicToggle'),start=document.getElementById('startGame');
+const music=new Audio('./sky-lookout-theme.mp3');music.loop=true;music.preload='metadata';music.volume=.35;
+let wanted=false,attempt=0;
+function sync(){button.textContent=wanted&&!music.paused?'Music: On':'Music: Off';button.setAttribute('aria-pressed',String(wanted&&!music.paused));}
+async function play(){wanted=true;const token=++attempt;try{await music.play();if(token!==attempt&&!wanted)music.pause();}catch(e){if(token===attempt){wanted=false;sync();button.title='Music could not start. Tap to retry.';}}sync();}
+button.addEventListener('click',()=>{if(wanted){wanted=false;++attempt;music.pause();sync();}else play();});
+start.addEventListener('click',()=>{if(!wanted)play();});
+music.addEventListener('play',sync);music.addEventListener('pause',sync);music.addEventListener('error',()=>{wanted=false;sync();button.title='Music file unavailable';});sync();
 })();
