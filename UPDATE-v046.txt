@@ -1,0 +1,1 @@
+Upload the contents of this folder to the repository root, replacing existing files. v0.46 adds Guru, wishes, and aftermath. Guru art is provisional hand-drawn pixel art. No saved progress across reloads.

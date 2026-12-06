@@ -1,267 +1,337 @@
 {
-  "assets/00-lookout.jpg": {
+  "00-lookout.jpg": {
     "sha256": "f6a4fe1cfd1147ddae937ad59b0d099663c6801678ef6f79fa4433c99dfc565d",
     "width": 1280,
     "height": 720
   },
-  "assets/01-goku.png": {
+  "01-goku.png": {
     "sha256": "205382d10d6137ca8e3ae224d99a049d6389c843982e3e999599ec3905296577",
     "width": 73,
     "height": 132
   },
-  "assets/02-popo.png": {
+  "02-popo.png": {
     "sha256": "48b4285fb84bcaf899b1a5b1e0daa5a07d4f2d9e37eabe3c2481852f565575fc",
     "width": 90,
     "height": 123
   },
-  "assets/03-kami.png": {
+  "03-kami.png": {
     "sha256": "d057d0174bdbab1761364f9d0da8ea9680345b3381bd1b7afc0bbd63818e5859",
     "width": 110,
     "height": 121
   },
-  "assets/04-robot.png": {
+  "04-robot.png": {
     "sha256": "18e6857defee582247f3b00b0c0c9fa7e52eb86e71a16baf383f49f568e0d93d",
     "width": 58,
     "height": 52
   },
-  "assets/05-enemy.png": {
+  "05-enemy.png": {
     "sha256": "c98da4f2a2d98fef42d9222f4fda2bca58a45ba613c8a05c39a716e97d23f250",
     "width": 58,
     "height": 52
   },
-  "assets/06-goku-directional.png": {
+  "06-goku-directional.png": {
     "sha256": "1b646adcc34a1bdd68587d8f8d9201f05165653499baa50d474923da17f7ae7b",
     "width": 256,
     "height": 384
   },
-  "assets/07-goku-walk.png": {
+  "07-goku-walk.png": {
     "sha256": "1185b1c22726f0055630e38686315a0aaddf134145200a5e7b3e9561f636497e",
     "width": 384,
     "height": 192
   },
-  "assets/08-shenron.png": {
+  "08-shenron.png": {
     "sha256": "d30a8203adc873739a92babef4f88136784f3e0e35972593a8a2151db7a9e234",
     "width": 1280,
     "height": 640
   },
-  "assets/09-vegeta.png": {
+  "09-vegeta.png": {
     "sha256": "2ccb8ed3f34131b7757bc55e9bc78ed66a6e324c2a581f15faac49b9effd3a36",
     "width": 256,
     "height": 384
   },
-  "assets/10-trunks.png": {
+  "10-trunks.png": {
     "sha256": "2bcabf06e4d6374445f94b75d90ddcf14b58775a62faab7c91b301131c77fb02",
     "width": 52,
     "height": 96
   },
-  "assets/11-time-machine.png": {
+  "11-time-machine.png": {
     "sha256": "8a2a81026967d6f99b858d0910f4ad1081233dd22007d60cefb074aba17cb6f6",
     "width": 135,
     "height": 160
   },
-  "assets/12-kame-island.jpg": {
+  "12-kame-island.jpg": {
     "sha256": "b67d7bfb858880ef2e51c80e0a64268c7040498fa62b271e918b9b4cf7a5280e",
     "width": 1280,
     "height": 720
   },
-  "assets/13-shrine.png": {
+  "13-shrine.png": {
     "sha256": "09f5b209ed015d25e8b8c28eb0957299e70bd84c7e0e32617880360d56cdca60",
     "width": 120,
     "height": 120
   },
-  "assets/14-roshi.png": {
+  "14-roshi.png": {
     "sha256": "69a884bc6624563ace3f921072040426d14025a5f8747f9b679dab4a43b9ffd3",
     "width": 65,
     "height": 85
   },
-  "assets/15-bulma.png": {
+  "15-bulma.png": {
     "sha256": "20b5cd0dbf6dc9ebc7a76ddf9fcdaf73812190067ae225e20703a465655ca81a",
     "width": 60,
     "height": 91
   },
-  "assets/16-turtle.png": {
+  "16-turtle.png": {
     "sha256": "5c3247bbf748fbca39fe127671621f650c931582cc944d70f978b036e1074036",
     "width": 90,
     "height": 66
   },
-  "assets/17-launch-blue.png": {
+  "17-launch-blue.png": {
     "sha256": "262c20ebfb76ae4df338966a14379989507e8377fba6b0611ce37b1029750189",
     "width": 67,
     "height": 120
   },
-  "assets/18-launch-blonde.png": {
+  "18-launch-blonde.png": {
     "sha256": "53e70662d6b44adeefec947cb9567487d10f5fbc1ddf0e387ee59da4dfe5b17b",
     "width": 70,
     "height": 120
   },
-  "assets/19-nimbus.png": {
+  "19-nimbus.png": {
     "sha256": "abcd8528d752a6e5bdf32099dc205ca9304dd98ab7d66eef846556db01c0d622",
     "width": 300,
     "height": 131
   },
-  "assets/20-nimbus-loading.png": {
+  "20-nimbus-loading.png": {
     "sha256": "1664a200227d5171c108ad24fd1fe9ce566d3e80967206d8267739e8a46ad9de",
     "width": 1672,
     "height": 752
   },
-  "assets/21-oolong.png": {
+  "21-oolong.png": {
     "sha256": "72352d09afd845881fdfcc946accb4118a7f2d3513af813bed9a6aa7dbc7daf5",
     "width": 160,
     "height": 208
   },
-  "assets/22-capsule-corp.png": {
+  "22-capsule-corp.png": {
     "sha256": "eb46e6560b8f242112719ab4aa9136bed49f9ba683d48fd9bb501e31e56fda2e",
     "width": 1524,
     "height": 1016
   },
-  "assets/23-time-travel-0.jpg": {
+  "23-time-travel-0.jpg": {
     "sha256": "f375a08ba47fa64e3dae5e2caf66e600c73b0842eb076e6f824ac43fb5957364",
     "width": 508,
     "height": 508
   },
-  "assets/24-time-travel-1.jpg": {
+  "24-time-travel-1.jpg": {
     "sha256": "9d09f56e76f4b156a8391d41892f2ec8adc36b0f508570d9ccc9cab52bf781d8",
     "width": 508,
     "height": 508
   },
-  "assets/25-time-travel-2.jpg": {
+  "25-time-travel-2.jpg": {
     "sha256": "bcb94a2a79cc9c9d323f11927994b9e726c0e7f8fa48eb9f3229e5f2432ce55e",
     "width": 508,
     "height": 508
   },
-  "assets/26-time-travel-3.jpg": {
+  "26-time-travel-3.jpg": {
     "sha256": "896fdb5ec0d4b203176ec176c908b969ade85a193869f30eab8735eb3e297699",
     "width": 508,
     "height": 508
   },
-  "assets/27-time-travel-4.jpg": {
+  "27-time-travel-4.jpg": {
     "sha256": "9e27533fff7fcbfcdb4e58c0e37d4c495b6cf978f169512417dcd1942fc62a97",
     "width": 508,
     "height": 508
   },
-  "assets/28-time-travel-5.jpg": {
+  "28-time-travel-5.jpg": {
     "sha256": "a7fdf6bec963a3b19e0a042381f934024936c650e40f3acf44643a16b9248a17",
     "width": 508,
     "height": 508
   },
-  "assets/29-future-capsule-corp.png": {
+  "29-future-capsule-corp.png": {
     "sha256": "8f8c0ea1756ed334bed2bd558e10d783c8dd69ffbb03a021e4b7732d4747a987",
     "width": 1280,
     "height": 720
   },
-  "assets/30-dr-brief.png": {
+  "30-dr-brief.png": {
     "sha256": "6b9fb15a98390b7d5f7d74c1e54e8ae1d4dd64ba1ddc0529af0b7ae9489e4474",
     "width": 99,
     "height": 177
   },
-  "assets/31-older-bulma.png": {
+  "31-older-bulma.png": {
     "sha256": "606103034de19cf1254443d23ee2f9a4b754c785a6cd18c602116f99099abb5f",
     "width": 70,
     "height": 125
   },
-  "assets/32-future-kame.jpg": {
+  "32-future-kame.jpg": {
     "sha256": "45b81f06cea8ebf3b02841f107bcbf61b4dc8f857d9fcbe0b75d005f51cfe00f",
     "width": 1280,
     "height": 720
   },
-  "assets/33-future-lookout.jpg": {
+  "33-future-lookout.jpg": {
     "sha256": "fd461bf70db7d82ebfe481c56151d82f9fe161eb7cc4f76f4c507e92d27184d3",
     "width": 1280,
     "height": 720
   },
-  "assets/34-android17-walk.png": {
+  "34-android17-walk.png": {
     "sha256": "c5c8a69f3d502010205ebdfb715999ecf8b1b0b4434c76e8d56fdbb2f33e6479",
     "width": 128,
     "height": 256
   },
-  "assets/35-android18-walk.png": {
+  "35-android18-walk.png": {
     "sha256": "871fa2d043c4abf7b4513a7c1720d8e60a0d8dbb0c9302bb3a43dea8f6840c36",
     "width": 128,
     "height": 256
   },
-  "assets/36-android17.png": {
+  "36-android17.png": {
     "sha256": "086aa2607f74ee358cea3ce24c17ad64e581c6a86101280e9de8546e9ec3be1b",
     "width": 49,
     "height": 110
   },
-  "assets/37-android18.png": {
+  "37-android18.png": {
     "sha256": "85c0f8425630fe58ce5acf0836b1c5955dcbb145b6653a3a45ec2cf01e268e48",
     "width": 42,
     "height": 110
   },
-  "assets/38-future-wasteland.jpg": {
+  "38-future-wasteland.jpg": {
     "sha256": "ba13e21cb5abc9294d86604489b5a500b243abbb14a1b81c8d3779aa245b96e6",
     "width": 836,
     "height": 470
   },
-  "assets/39-future-chamber.jpg": {
+  "39-future-chamber.jpg": {
     "sha256": "8129a850b18e793236ecc081ec5e5471a2a4b8e11fd0b836c041dc5033b258c4",
     "width": 1280,
     "height": 720
   },
-  "assets/40-yamcha.png": {
+  "40-yamcha.png": {
     "sha256": "edde5238ac4ecaa8b08bf1d88f01abb79d8394278d10c119567d446adf89a451",
     "width": 67,
     "height": 120
   },
-  "assets/41-krillin.png": {
+  "41-krillin.png": {
     "sha256": "80df16607af58b706833ae0318fb90d4ece7a56f9c025f4abbbd549045be086b",
     "width": 64,
     "height": 120
   },
-  "assets/42-piccolo.png": {
+  "42-piccolo.png": {
     "sha256": "bf409273487962fa0f40297a06213a66003457a86fd03d019e95db054c9e91fc",
     "width": 87,
     "height": 120
   },
-  "assets/43-wasteland.jpg": {
+  "43-wasteland.jpg": {
     "sha256": "14f5d558feac253275cfd87350735611dfd5cd256f4a226840630bb97c8899cc",
     "width": 836,
     "height": 470
   },
-  "assets/44-kame-interior.jpg": {
-    "sha256": "d9252f82f58072b3e39ea0b58c3cd17bc58a4a56a61c89e6b642fdcd9c40f026",
-    "width": 836,
-    "height": 470
+  "44-kame-interior.jpg": {
+    "sha256": "db3ec5e86b27621795e61d9077d97ecfbd3b319c7fab44d1bbf3fdae06e93a65",
+    "width": 1280,
+    "height": 720
   },
-  "assets/45-time-chamber.jpg": {
+  "45-time-chamber.jpg": {
     "sha256": "5096cb091f38ff9f51dc280dc1b79927e70f7075185d0a6bb0281f3c0fb9e36b",
     "width": 836,
     "height": 471
   },
-  "assets/46-gravity-chamber.jpg": {
+  "46-gravity-chamber.jpg": {
     "sha256": "b67495a1f3a865eb146907bbd7915c7ff7ea2097402a491ac874b0b6a3b009df",
     "width": 836,
     "height": 471
   },
-  "assets/47-mount-paozu.png": {
+  "47-mount-paozu.png": {
     "sha256": "1376b200cf25a0511fa0ee756ff2170b2be3581e0b2b9710f9098ea4af088e5a",
     "width": 1280,
     "height": 720
   },
-  "assets/48-future-mount-paozu.png": {
+  "48-future-mount-paozu.png": {
     "sha256": "792bcb2aaac5bcec596308b78fd064d4aa1a1805aaf225d94fd704d8fc45c7f2",
     "width": 1280,
     "height": 720
   },
-  "assets/49-chi-chi.png": {
+  "49-chi-chi.png": {
     "sha256": "65ef5dc0423e90ca3dd477ce000a69f77940e61f78360e966387e76880e2aacb",
     "width": 35,
     "height": 78
   },
-  "assets/50-gohan.png": {
+  "50-gohan.png": {
     "sha256": "87ff0a3da8dbac63e820b168b93eeb85dfa4716b4f69e816cc9089adeda1280a",
     "width": 41,
     "height": 75
   },
-  "assets/51-goku-black.png": {
+  "51-goku-black.png": {
     "sha256": "df2c5ea86e244dfda8fd2efeb6735993708ab00ef46788f26c25898ef19e335a",
     "width": 64,
     "height": 96
   },
-  "assets/52-goku-black-walk.png": {
+  "52-goku-black-walk.png": {
     "sha256": "8d09b7f188eaab3f3ef7a6f9079d5834e51fe60ee5b3ff8331dcf2f425d3e860",
     "width": 256,
     "height": 384
+  },
+  "guru-house.png": {
+    "sha256": "12c68013f6d9f6cb3b68b184ee68ef8da0b42ea1e6254d5161a266d2b9a60ce6",
+    "width": 480,
+    "height": 400
+  },
+  "guru.png": {
+    "sha256": "80c541c2e7adad080b20845442351619f5a3e081cdd2bcd51e894dc004b1f256",
+    "width": 400,
+    "height": 400
+  },
+  "namek-aftermath.png": {
+    "sha256": "e105f58717597a18f2e959e7ce911bd0cc856fe26774ecd4f086f26ad1388a55",
+    "width": 1428,
+    "height": 1065
+  },
+  "namek-dende.png": {
+    "sha256": "b2b9496a9a8e66ae6fb32d81e2b3181885963bae3488b60384adaecedf47b04f",
+    "width": 384,
+    "height": 384
+  },
+  "namek-frieza.png": {
+    "sha256": "46a12c447cce996e1081d9e0fd2e2eddf9fc402fdf64d62311f1938c5baa85bc",
+    "width": 384,
+    "height": 384
+  },
+  "namek-ginyu.png": {
+    "sha256": "29a6a4bb8b06ea0c826b5f19a63a1dc83a297a95ab8c54ddeb40990bb1487461",
+    "width": 384,
+    "height": 384
+  },
+  "namek-nail.png": {
+    "sha256": "711723fd5bb1cbdcdce3bd3ac68120c5789326ba2b75fd77e978c35fb10be71d",
+    "width": 384,
+    "height": 384
+  },
+  "namek-ruined.jpg": {
+    "sha256": "fe939ca0379a3da12e4220386f49bee9ba35e22499bdcbfe57ce9a3a8cdc5357",
+    "width": 1280,
+    "height": 720
+  },
+  "namek-ship.png": {
+    "sha256": "e5c24a1f6a4c748e745ce59beb2f37c65155faa18014dcc8db63d1b3e99900de",
+    "width": 400,
+    "height": 392
+  },
+  "namek-space.png": {
+    "sha256": "e198c532325acc86d977ea91305fdc59d488e6b47d2cbd458e67d1ef7e77b9b8",
+    "width": 1434,
+    "height": 1065
+  },
+  "namek-ss.png": {
+    "sha256": "48c7868c9e81bedc45ca62df3571d9e8921e24229fdf5c194572758eb006ace1",
+    "width": 384,
+    "height": 384
+  },
+  "namek-transform.png": {
+    "sha256": "7263130f16006b86d37f0e8c5ea847747050d2445999df7d4c0e62a748c8a9c2",
+    "width": 1440,
+    "height": 1080
+  },
+  "namek-travel-v44.png": {
+    "sha256": "31d54f8d1e1110741ce74d3a2b9f44afebe0f379da87a2bc86e8e648fff6a2cd",
+    "width": 1440,
+    "height": 1080
+  },
+  "namek.jpg": {
+    "sha256": "f9728e19dd758ab71d6df55ebd410bc3b3bb3c4cb6e890fb034c163c898bc230",
+    "width": 1280,
+    "height": 720
   }
 }
