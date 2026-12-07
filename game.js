@@ -220,7 +220,7 @@ for(const id of ['hud','quest','msg'])document.getElementById(id).style.visibili
 /* v0.51.1: unified animated flight aura */
 const groundedActor53=actor;
 actor=function(a,i,name){
- if(a!==p)return groundedActor53(a,i,name);if(!p.fly){if(attackPose59(p.x,p.y)){label(ssActive?'Super Saiyan':'Goku',p.x,p.y-84);return;}return groundedActor53(a,i,name);}
+ if(a!==p)return groundedActor53(a,i,name);if(!p.fly){if(attackPose59(p.x,p.y)){label(ssActive?'Super Saiyan':'Goku',p.x,p.y-(ssActive?78:65));return;}return groundedActor53(a,i,name);}
  const gold=ssActive, lift=46+Math.sin(time*7)*4, cy=p.y-lift-34;
  const moving=['KeyA','KeyD','KeyW','KeyS','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].some(k=>keys.has(k));
  g.save();
@@ -321,7 +321,19 @@ const normalFlight58=new Image(),ssFlight58=new Image();normalFlight58.src='./66
 /* v0.54 combat animation and melee */
 let meleeTime59=0,meleeLength59=.32,meleeKind59='punch',kiPose59=0,attackRow59=0;
 const combatArt59={};for(const form of ['goku','goku-ss'])for(const action of ['punch','kick','ki']){const im=new Image();im.src='./'+form+'-'+action+'.png';combatArt59[form+'-'+action]=im;}
-function attackPose59(x,y){const kind=meleeTime59>0?meleeKind59:kiPose59>0?'ki':null;if(!kind)return false;const im=combatArt59[(ssActive?'goku-ss':'goku')+'-'+kind];if(!ready(im))return false;const w=im.naturalWidth/4,h=im.naturalHeight/4,f=kind==='ki'?Math.min(3,Math.floor((1-kiPose59/.55)*4)):Math.min(3,Math.floor((1-meleeTime59/meleeLength59)*4));g.save();g.imageSmoothingEnabled=false;g.drawImage(im,Math.max(0,f)*w,(kind==='ki'?directionRow(p.dx,p.dy):attackRow59)*h,w,h,x-45,y-82,90,82);g.restore();return true;}
+const refinedMelee69={};for(const [key,file] of Object.entries({'goku-punch':'74-goku-punch-sheet.png','goku-kick':'75-goku-kick-sheet.png','goku-ss-punch':'76-goku-ss-punch-sheet.png','goku-ss-kick':'77-goku-ss-kick-sheet.png'})){const im=new Image();im.src='./'+file+'?v=551';refinedMelee69[key]=im;}
+const trimmedFrames69=new WeakMap();
+function trimmedFrame69(im,row,frame){
+ let cache=trimmedFrames69.get(im);if(!cache){cache={};trimmedFrames69.set(im,cache);}const key=row+':'+frame;if(cache[key])return cache[key];
+ const x=Math.round(frame*im.naturalWidth/4),y=Math.round(row*im.naturalHeight/4),w=Math.round((frame+1)*im.naturalWidth/4)-x,h=Math.round((row+1)*im.naturalHeight/4)-y;
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,x,y,w,h,0,0,w,h);
+ let l=w,r=-1,t=h,b=-1;try{const d=ctx.getImageData(0,0,w,h).data;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>100){l=Math.min(l,i);r=Math.max(r,i);t=Math.min(t,j);b=Math.max(b,j);}}catch{}if(r<l){l=0;t=0;r=w-1;b=h-1;}return cache[key]={x:x+l,y:y+t,w:r-l+1,h:b-t+1,cellBottom:y+h};
+}
+function matchedAttack69(im,row,frame,x,y){
+ if(!ready(im))return false;const a=trimmedFrame69(im,row,frame),ref=ssActive?ssArt:directionalSheet,base=ready(ref)?trimmedFrame69(ref,row,0):null,displayH=ssActive?70:60;const targetH=base?base.h/(ref.naturalHeight/4)*displayH:displayH*.92;const footGap=base?(base.cellBottom-base.y-base.h)/(ref.naturalHeight/4)*displayH:0;const idle=trimmedFrame69(im,row,0),scale=targetH/Math.max(1,idle.h),w=a.w*scale,h=a.h*scale;
+ g.save();g.imageSmoothingEnabled=false;if(!p.fly){g.fillStyle='#0005';g.beginPath();g.ellipse(x,y,18,7,0,Math.PI*2);g.fill();}g.drawImage(im,a.x,a.y,a.w,a.h,x-w/2,y-footGap-h,w,h);g.restore();return true;
+}
+function attackPose59(x,y){if(meleeTime59<=0)return false;const key=(ssActive?'goku-ss':'goku')+'-'+meleeKind59,im=ready(refinedMelee69[key])?refinedMelee69[key]:combatArt59[key];const frame=Math.min(3,Math.max(0,Math.floor((1-meleeTime59/meleeLength59)*4)));return matchedAttack69(im,attackRow59,frame,x,y);}
 let fightStart68=null,fightConsumed68=false,fightBlocked68=false;
 function resetFight68(){fightStart68=null;fightConsumed68=false;fightBlocked68=keys.has('KeyF');}
 function meleeInput59(){
@@ -348,11 +360,7 @@ const attackPrior60=attackPose59;attackPose59=function(x,y){
  const row=holding54?directionRow(p.dx,p.dy):kiRow60;
  const t=1-Math.max(0,Math.min(1,kiPose59/kiDuration60));
  const frame=holding54?1:t<.15?1:t<.8?2:3;
- const w=im.naturalWidth/4,h=im.naturalHeight/4;
- const size=ssActive?76:66;
- g.save();g.imageSmoothingEnabled=false;
- if(!p.fly){g.fillStyle='#0005';g.beginPath();g.ellipse(x,y,18,7,0,0,Math.PI*2);g.fill();}
- g.drawImage(im,frame*w,row*h,w,h,x-size/2,y-size,size,size);g.restore();return true;
+ return matchedAttack69(im,row,frame,x,y);
 };
 
 /* v0.54.2: discoverable Kame House secrets */
