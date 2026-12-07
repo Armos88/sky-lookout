@@ -369,19 +369,22 @@ function matchedAttack69(im,row,frame,x,y){
  if(!p.fly){g.fillStyle='#0005';g.beginPath();g.ellipse(x,y,18,7,0,0,Math.PI*2);g.fill();}
  g.drawImage(cv,x-w*.75,y-h,w*1.5,h);g.restore();return true;
 }
-function attackPose59(x,y){if(meleeTime59<=0)return false;const frame=Math.min(3,Math.max(0,Math.floor((1-meleeTime59/meleeLength59)*4)));return matchedAttack69(null,attackRow59,frame,x,y);}
-let fightStart68=null,fightConsumed68=false,fightBlocked68=false;
-function resetFight68(){fightStart68=null;fightConsumed68=false;fightBlocked68=keys.has('KeyF');}
+function attackPose59(x,y){if(meleeTime59<=0)return false;const progress=1-meleeTime59/meleeLength59;const frame=progress<.12?0:progress<.28?1:progress<.78?2:3;return matchedAttack69(null,attackRow59,frame,x,y);}
+let fightStart68=null,fightConsumed68=false,fightBlocked68=false,fightQueue71=null;
+function resetFight68(){fightStart68=null;fightConsumed68=false;fightQueue71=null;fightBlocked68=keys.has('KeyF');}
 function meleeInput59(){
  const down=keys.has('KeyF'),now=performance.now();
  if(conversation||choosing||travel||spaceTrip||summon||wishOpen||room==='house'||sonHouse||guruInside||guruApproach||p.stun){resetFight68();return;}
  let kick=pressed.has('KeyX')||pressed.has('KeyK'),punch=pressed.has('KeyZ')||pressed.has('KeyJ');
  if(fightBlocked68){if(!down)fightBlocked68=false;}
- else if(down){if(fightStart68===null){fightStart68=now;fightConsumed68=false;}if(!fightConsumed68&&now-fightStart68>=300&&meleeTime59<=0&&p.cd<=0){kick=true;fightConsumed68=true;}}
- else if(fightStart68!==null){if(!fightConsumed68){if(now-fightStart68>=300)kick=true;else punch=true;}fightStart68=null;fightConsumed68=false;}
+ else if(down){if(fightStart68===null){fightStart68=now;fightConsumed68=false;}if(!fightConsumed68&&now-fightStart68>=180){kick=true;fightConsumed68=true;}}
+ else if(fightStart68!==null){if(!fightConsumed68){if(now-fightStart68>=180)kick=true;else punch=true;}fightStart68=null;fightConsumed68=false;}
  else if(pressed.has('KeyF'))punch=true;
- if(meleeTime59>0||p.cd>0||(!kick&&!punch))return;
- meleeKind59=kick?'kick':'punch';meleeLength59=kick?.46:.30;meleeTime59=meleeLength59;p.cd=meleeLength59;attackRow59=directionRow(p.dx,p.dy);const reach=kick?48:32;shots.push({x:p.x+p.dx*reach,y:p.y-20+p.dy*reach,vx:0,vy:0,life:.09,melee:true,kick,dx:p.dx,dy:p.dy,power:(kick?20:12)*(ssActive?2:1)});sound(kick?210:300);}
+ if(kick||punch)fightQueue71={kick,expires:now+180};
+ if(fightQueue71&&now>fightQueue71.expires)fightQueue71=null;
+ if(meleeTime59>0||p.cd>0||!fightQueue71)return;
+ kick=fightQueue71.kick;fightQueue71=null;
+ meleeKind59=kick?'kick':'punch';meleeLength59=kick?.24:.15;meleeTime59=meleeLength59;p.cd=meleeLength59;attackRow59=directionRow(p.dx,p.dy);const reach=kick?48:32;shots.push({x:p.x+p.dx*reach,y:p.y-20+p.dy*reach,vx:0,vy:0,life:.09,melee:true,kick,dx:p.dx,dy:p.dy,power:(kick?20:12)*(ssActive?2:1)});sound(kick?210:300);}
 const meleeUpdate59=update;update=function(dt){meleeTime59=Math.max(0,meleeTime59-dt);kiPose59=Math.max(0,kiPose59-dt);const prev=[place(),namek,mountain52,sky57,arena50,room,inside].join(':');meleeUpdate59(dt);if(prev!==[place(),namek,mountain52,sky57,arena50,room,inside].join(':')||conversation||travel||spaceTrip||friezaScene||aftermath||gohanScene||saibaScene||transformScene){resetFight68();meleeTime59=0;kiPose59=0;shots=shots.filter(b=>!b.melee);}};
 
 /* v0.54.1: sky backdrop and aligned firing atlas */
