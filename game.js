@@ -371,3 +371,23 @@ const drivingDraw62=draw;draw=function(){if(!drivingScene62){drivingDraw62();ret
  else label(drivingLines62[i],640,360);
  label('THE DRIVING LESSON',640,26);label('Esc · Skip',1160,695);
 };
+
+/* v0.54.4: hidden fan discoveries */
+const fanSecrets63=new Set();let fanNotice63='',fanNoticeTime63=0;
+function discover63(id,title){if(fanSecrets63.has(id))return;fanSecrets63.add(id);fanNotice63='Secret discovered: '+title;fanNoticeTime63=4;sound(1200);}
+const fanHouse63=houseSecret61;houseSecret61=function(name){fanHouse63(name);if(houseSecrets61.has(name))discover63('house-'+name,({Bookshelf:'Roshi’s private collection',Television:'Tournament archives',Kitchen:'Saiyan appetite',Bedroom:'Turtle School memories'})[name]);};
+const fanInteract63=interact;interact=function(){
+ if(conversation||travel||spaceTrip||choosing||wishOpen||summon||drivingScene62||friezaScene||aftermath||transformScene||saibaScene||gohanScene)return fanInteract63();
+ if(!future&&!namek&&!sky57&&!mountain52&&!inside&&corp&&ssActive&&dist(p,vegeta)<75&&!fanSecrets63.has('9000')){
+ vegetaPause=4;vegeta.dx=p.x-vegeta.x;vegeta.dy=p.y-vegeta.y;discover63('9000','Over 9000');openDialogue('Vegeta','My old scouter would have exploded again. Over 9000? Hmph. That number seems rather pathetic now, Kakarot.');return;}
+ if(!future&&!namek&&!sky57&&!mountain52&&lab&&gravityDone50&&ssActive&&p.y<590&&!fanSecrets63.has('gravity')){
+ discover63('gravity','The prince’s training obsession');openDialogue('Vegeta','Only 100 times Earth’s gravity? I trained at 300! Do not expect me to congratulate you.');return;}
+ if(!future&&mountain52&&gohanJoined&&dist(p,icarus55)<85){discover63('icarus','Gohan’s old friend');return fanInteract63();}
+ if(namek&&arena50&&namekFinished56()&&!fanSecrets63.has('bardock')&&dist(p,{x:960,y:450})<100){
+ discover63('bardock','A father’s legacy');openDialogue('Goku','Frieza looked at me as though he had seen someone else. I wonder who that Saiyan was.');return;}
+ if(!future&&!namek&&!sky57&&!mountain52&&rural&&!inside&&!room&&saibaVictory&&dist(p,fighters[0])<85&&!fanSecrets63.has('yamcha')){
+ discover63('yamcha','Not this time');openDialogue('Yamcha','Thanks for taking care of those Saibamen. I had a really bad feeling about that one.');return;}
+ return fanInteract63();
+};
+const fanUpdate63=update;update=function(dt){const seen=drivingSeen62;fanNoticeTime63=Math.max(0,fanNoticeTime63-dt);fanUpdate63(dt);if(!seen&&drivingSeen62)discover63('driving','The driving lesson');};
+const fanDraw63=draw;draw=function(){fanDraw63();if(document.getElementById('hud').style.visibility==='hidden'||conversation)return;const stats=document.querySelector('#stats');if(stats)stats.textContent+=' · Secrets '+fanSecrets63.size+'/10';if(fanNoticeTime63>0){g.save();g.fillStyle='#17243ee8';g.fillRect(350,12,580,35);label(fanNotice63,640,35);g.restore();}};
