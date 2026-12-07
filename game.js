@@ -345,3 +345,29 @@ function houseSecret61(name){
  }
  openDialogue(speaker,line);
 }
+
+/* v0.54.3 driving lesson secret */
+const drivingArt62=new Image();drivingArt62.src='./71-driving-lesson.jpg';
+let drivingScene62=0,drivingSeen62=false,chiVisits62=0;
+const drivingTimes62=[2.2,1.3,1.1,1.1,1.8,2.5],drivingDuration62=10;
+const drivingLines62=['Chi-Chi: You two need driving lessons!','Goku: How hard can this be?','Piccolo: Watch the cones!','Goku: Which pedal was the brake?','Piccolo: I should have flown.','Driving test: FAILED.'];
+const chiPrior62=chiTalk;chiTalk=function(){
+ chiVisits62++;
+ if(!drivingSeen62&&chiVisits62>=2&&trained&&(!ssUnlocked||chiPermission||gohanSS)&&ready(drivingArt62)){
+ drivingScene62=drivingDuration62;p.fly=false;keys.clear();pressed.clear();shots=[];holding54=false;charge54=0;kiPose59=0;meleeTime59=0;return;}
+ chiPrior62();
+};
+const drivingInteract62=interact;interact=function(){
+ if(drivingScene62)return;
+ if(!conversation&&!future&&!sky57&&!namek&&!mountain52&&!travel&&!spaceTrip&&!choosing&&!wishOpen&&!inside&&corp&&drivingSeen62&&dist(p,{x:480,y:470})<55&&ready(drivingArt62)){
+ drivingScene62=drivingDuration62;keys.clear();pressed.clear();shots=[];p.fly=false;holding54=false;charge54=0;kiPose59=0;meleeTime59=0;return;}
+ return drivingInteract62();
+};
+const drivingUpdate62=update;update=function(dt){if(!drivingScene62){drivingUpdate62(dt);return;}const skip=pressed.has('Escape');keys.clear();pressed.clear();drivingScene62=skip?0:Math.max(0,drivingScene62-dt);if(!drivingScene62){drivingSeen62=true;openDialogue('Chi-Chi','Next time, just take Nimbus.');}};
+const drivingDraw62=draw;draw=function(){if(!drivingScene62){drivingDraw62();return;}
+ for(const id of ['hud','quest','msg'])document.getElementById(id).style.visibility='hidden';
+ rect(0,0,W,H,'#101420');let elapsed=drivingDuration62-drivingScene62,i=0;while(i<5&&elapsed>=drivingTimes62[i]){elapsed-=drivingTimes62[i];i++;}
+ if(ready(drivingArt62)){const w=drivingArt62.naturalWidth/3,h=drivingArt62.naturalHeight/2,fit=travelFit(w,h,W,H);g.drawImage(drivingArt62,i%3*w,Math.floor(i/3)*h,w,h,fit.x,fit.y,fit.w,fit.h);}
+ else label(drivingLines62[i],640,360);
+ label('THE DRIVING LESSON',640,26);label('Esc · Skip',1160,695);
+};
