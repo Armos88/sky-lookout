@@ -1,3 +1,4 @@
+let sky57=false,skyOrigin57=0,skyMounted57=false,skyGate57=0;
 
 let maxHP=100,maxKi=180,potential=false,stronger=false;let gameStarted=location.search.includes("test");const c=document.querySelector('#c'),g=c.getContext('2d'),W=1280,H=720;const bg=new Image();bg.src='./00-lookout.jpg';const sprites=["./01-goku.png","./02-popo.png","./03-kami.png","./04-robot.png","./05-enemy.png"].map(s=>{let i=new Image();i.src=s;return i});
 const directionalSheet=new Image();directionalSheet.src='./06-goku-directional.png';
@@ -12,7 +13,7 @@ function tickDialogue(dt){if(pressed.has('Escape'))closeDialogue();else if(press
 document.getElementById('dialogueNext').onclick=()=>advanceDialogue();
 function say(s){const m=s.match(/^(Kami|Mr\. Popo|Master Roshi|Turtle|Oolong|Bulma|Dr\. Brief|Trunks|Older Bulma|Yamcha|Krillin|Piccolo|Vegeta|Launch):\s*(.+)$/);if(m){openDialogue(m[1],m[2]);return;}notice=s;noticeUntil=time+4}function key(k){if(!gameStarted)return;if(!keys.has(k))pressed.add(k);keys.add(k)}onkeydown=e=>{if(!gameStarted)return;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();key(e.code.startsWith('Shift')?'Shift':e.code)};onkeyup=e=>keys.delete(e.code.startsWith('Shift')?'Shift':e.code);onblur=()=>{keys.clear();pressed.clear()};document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);key(b.dataset.k)};b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.k)});
 
-let home=false,blackHostile=false;let rural=false,room="";let future=false,timeJump=false; let island=false,corp=false,lab=false,destination=null,travel=0,trained=false; const places=["Kami’s Lookout","Kame House","Capsule Corp","Rocky Wastelands","Mount Paozu"];function place(){return home?4:rural?3:corp?2:island?1:0} function choices(){return [0,1,2,3,4].filter(i=>i!==place())} const corpNPC=[{x:420,y:430,name:"Bulma",s:3},{x:900,y:425,name:"Vegeta"},{x:740,y:390,name:"Dr. Brief"}];const vegetaSheet=new Image();vegetaSheet.src='./09-vegeta.png';
+let home=false,blackHostile=false;let rural=false,room="";let future=false,timeJump=false; let island=false,corp=false,lab=false,destination=null,travel=0,trained=false; const places=["Kami’s Lookout","Kame House","Capsule Corp","Rocky Wastelands","Mount Paozu","Sky"];function place(){return sky57?5:home?4:rural?3:corp?2:island?1:0} function choices(){return (sky57?[0,1,2,3,4]:[0,1,2,3,4,5]).filter(i=>i!==place())} const corpNPC=[{x:420,y:430,name:"Bulma",s:3},{x:900,y:425,name:"Vegeta"},{x:740,y:390,name:"Dr. Brief"}];const vegetaSheet=new Image();vegetaSheet.src='./09-vegeta.png';
 const trunksImage=new Image();trunksImage.src="./10-trunks.png";const machineImage=new Image();machineImage.src="./11-time-machine.png";const machine={x:1040,y:400};corpNPC.push({x:385,y:520,name:"Trunks"});function drawNewAsset(im,x,y,h){if(im.complete&&im.naturalWidth){const w=h*im.naturalWidth/im.naturalHeight;g.drawImage(im,x-w/2,y-h,w,h);}}
 const vegeta=corpNPC.find(n=>n.name==='Vegeta');const patrol=[[900,465],[790,465],[790,375],[900,375],[900,425]];let patrolIndex=0,vegetaPause=0,vegetaWalk=0;vegeta.dx=0;vegeta.dy=1;
 function updateVegeta(dt){
@@ -40,10 +41,10 @@ const nimbusImage=new Image();nimbusImage.src='./19-nimbus.png';
 const menu=document.querySelector('#travelMenu');let choosing=false;
 function nimbusPoint(){return home?{x:470,y:550}:rural?{x:640,y:625}:corp?{x:640,y:675}:island?{x:790,y:540}:{x:640,y:625}}
 function nearNimbus(){return !inside&&dist(p,nimbusPoint())<85}
-function openTravel(){if(!nearNimbus()||travel>0||summon>0)return false;choosing=true;menu.hidden=false;const opts=choices();document.querySelector("#goTravel").textContent="Fly to "+places[opts[0]];document.querySelector("#otherTravel").textContent="Fly to "+places[opts[1]];document.querySelector("#thirdTravel").hidden=opts.length<3;document.querySelector("#thirdTravel").textContent="Fly to "+places[opts[2]];document.querySelector("#fourthTravel").textContent="Fly to "+places[opts[3]];keys.clear();return true}
+function openTravel(){if(!nearNimbus()||travel>0||summon>0)return false;choosing=true;menu.hidden=false;const opts=choices();document.querySelector("#goTravel").textContent="Fly to "+places[opts[0]];document.querySelector("#otherTravel").textContent="Fly to "+places[opts[1]];document.querySelector("#thirdTravel").hidden=opts.length<3;document.querySelector("#thirdTravel").textContent="Fly to "+places[opts[2]];document.querySelector("#fourthTravel").textContent="Fly to "+places[opts[3]];document.querySelector("#fifthTravel").hidden=opts.length<5;document.querySelector("#fifthTravel").textContent=opts.length>=5?"Fly to "+places[opts[4]]:"";keys.clear();return true}
 function closeTravel(){choosing=false;menu.hidden=true;keys.clear();pressed.clear()}
 function confirmTravel(target=choices()[0]){if(!choosing)return false;closeTravel();return beginTravel(target)}
-document.querySelector('#goTravel').onclick=()=>confirmTravel();document.querySelector('#otherTravel').onclick=()=>confirmTravel(choices()[1]);document.querySelector('#cancelTravel').onclick=closeTravel;document.querySelector('#thirdTravel').onclick=()=>confirmTravel(choices()[2]);document.querySelector('#fourthTravel').onclick=()=>confirmTravel(choices()[3]);
+document.querySelector('#goTravel').onclick=()=>confirmTravel();document.querySelector('#otherTravel').onclick=()=>confirmTravel(choices()[1]);document.querySelector('#cancelTravel').onclick=closeTravel;document.querySelector('#thirdTravel').onclick=()=>confirmTravel(choices()[2]);document.querySelector('#fourthTravel').onclick=()=>confirmTravel(choices()[3]);document.querySelector('#fifthTravel').onclick=()=>confirmTravel(choices()[4]);
 c.addEventListener('click',ev=>{if(choosing||travel>0||summon>0||inside)return;const rect=c.getBoundingClientRect(),x=(ev.clientX-rect.left)*W/rect.width,y=(ev.clientY-rect.top)*H/rect.height,n=nimbusPoint();if(Math.abs(x-n.x)<65&&Math.abs(y-(n.y-20))<55)openTravel()});
 function drawNimbus(){const n=nimbusPoint(),y=n.y-20+Math.sin(time*3)*5;if(nimbusImage.complete&&nimbusImage.naturalWidth)g.drawImage(nimbusImage,n.x-60,y-40,120,120*nimbusImage.naturalHeight/nimbusImage.naturalWidth);else circle(n.x,y,25,'gold');label(nearNimbus()?'E · Fly with Nimbus':'Flying Nimbus',n.x,y-45)}
 const TRAVEL_SECONDS=4;const travelFrames=["./20-nimbus-loading.png"].map(src=>{const im=new Image();im.src=src;return im});
@@ -256,3 +257,38 @@ const icarus55={x:490,y:375};
 function drawIcarus55(){g.save();g.fillStyle='#0004';g.beginPath();g.ellipse(icarus55.x,icarus55.y,26,7,0,0,Math.PI*2);g.fill();if(ready(icarusArt55))drawNewAsset(icarusArt55,icarus55.x,icarus55.y,74+Math.sin(time*3)*1.5);else{circle(icarus55.x,icarus55.y-22,20,'#a77bdd');circle(icarus55.x+12,icarus55.y-42,13,'#bda0ee');}g.restore();label(dist(p,icarus55)<85?'E · Interact with Icarus':'Icarus',icarus55.x,icarus55.y-84);}
 
 function namekFinished56(){return friezaPhase===3&&frieza50.hp<=0&&!aftermath;}
+
+/* v0.53: Sky hub, continuous outdoor ascent and descent */
+
+const skyRoutes57=[{id:0,x:640,y:95,arrow:'↑'},{id:1,x:100,y:360,arrow:'←'},{id:2,x:1180,y:360,arrow:'→'},{id:3,x:890,y:635,arrow:'↓'},{id:4,x:390,y:635,arrow:'↓'}];
+function canAscend57(){return !sky57&&!namek&&!inside&&!lab&&!room&&!sonHouse&&!guruInside&&!guruApproach&&!travel&&!spaceTrip&&!conversation&&!choosing&&!wishOpen&&!summon&&!saibaScene&&!friezaScene&&!aftermath&&!gohanScene&&!transformScene;}
+function skyEnter57(origin=place(),mounted=false){skyOrigin57=origin;sky57=true;skyMounted57=mounted;mountain52=false;inside=lab=false;room='';p.x=640;p.y=400;p.fly=true;p.stun=0;shots=[];mountainBolts52=[];keys.clear();pressed.clear();holding54=false;charge54=0;skyGate57=.35;say('Sky · follow a route to descend. E at Nimbus for travel.');}
+function skyDescend57(id,mounted=false){if(!Number.isInteger(id)||id<0||id>4)return;sky57=false;skyMounted57=false;home=id===4;rural=id===3;corp=id===2;island=id===1;inside=lab=false;room='';mountain52=false;shots=[];keys.clear();pressed.clear();p.stun=0;p.fly=!mounted&&p.ki>0;
+if(p.fly){p.x=640;p.y=id===0?205:id===2?145:id===3?280:id===4?205:120;}else{p.x=home?470:island?750:640;p.y=home?510:island?520:corp?675:590;if(!allowed(p.x,p.y))land51();}skyGate57=.5;say('Arrived at '+places[id]);}
+const nimbus57=nimbusPoint;nimbusPoint=function(){return sky57?{x:640,y:400}:nimbus57();};
+const near57=nearNimbus;nearNimbus=function(){return sky57?dist(p,nimbusPoint())<100:near57();};
+const begin57=beginTravel;beginTravel=function(target){if(!choices().includes(target))return false;if(target===5)skyOrigin57=place();if(sky57){skyDescend57(target,true);return true;}return begin57(target);};
+const finish57=finishTravel;finishTravel=function(){if(destination===5&&!timeJump){destination=null;skyEnter57(skyOrigin57,true);return;}finish57();};
+const allow57=allowed;allowed=function(x,y){if(sky57)return x>35&&x<1245&&y>45&&y<690;if(p.fly&&canAscend57())return x>65&&x<1215&&y>45&&y<680;return allow57(x,y);};
+const interact57=interact;interact=function(){if(!sky57){interact57();return;}if(nearNimbus()){openTravel();return;}if(dist(p,{x:1020,y:135})<90&&!future){sky57=false;skyMounted57=false;home=true;corp=island=rural=false;enterMountain52();return;}if(dist(p,{x:640,y:570})<90){skyDescend57(skyOrigin57,skyMounted57);return;}const r=skyRoutes57.find(r=>dist(p,r)<90);if(r)skyDescend57(r.id,skyMounted57);};
+const update57=update;update=function(dt){skyGate57=Math.max(0,skyGate57-dt);if(!sky57){update57(dt);if(!skyGate57&&p.fly&&canAscend57()&&p.y<75&&(keys.has('ArrowUp')||keys.has('KeyW')))skyEnter57(mountain52?4:place());return;}
+if(choosing){if(pressed.has('Escape'))closeTravel();else if(pressed.has('KeyE'))confirmTravel();pressed.clear();return;}
+time+=dt;p.cd=Math.max(0,p.cd-dt);
+if(pressed.has('KeyT')&&ssUnlocked)ssActive=!ssActive;
+if(pressed.has('KeyF')||pressed.has('Shift')){skyMounted57=!skyMounted57;if(!skyMounted57&&p.ki<8)skyMounted57=true;say(skyMounted57?'Flying Nimbus · no Ki cost':'Independent flight');}
+const dx=+(keys.has('KeyD')||keys.has('ArrowRight'))-+(keys.has('KeyA')||keys.has('ArrowLeft')),dy=+(keys.has('KeyS')||keys.has('ArrowDown'))-+(keys.has('KeyW')||keys.has('ArrowUp'));
+if(dx||dy){const d=Math.hypot(dx,dy);p.dx=dx/d;p.dy=dy/d;const speed=skyMounted57?310:ssActive?420:310;move(p.x+p.dx*speed*dt,p.y+p.dy*speed*dt);}
+if(!skyMounted57){p.ki=Math.max(0,p.ki-dt*(ssActive?3:5));if(p.ki<=0){skyMounted57=true;say('Nimbus caught you! Recover Ki after landing.');}}
+if(pressed.has('KeyE'))interact();pressed.clear();if(!sky57||choosing||skyGate57)return;
+const r=skyRoutes57.find(r=>dist(p,r)<48);if(r){skyDescend57(r.id,skyMounted57);return;}
+};
+const draw57=draw;draw=function(){if(!sky57){draw57();if(canAscend57()&&!mountain52)label('↑ Fly upwards to Sky',640,48);return;}
+const grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#247bc4');grad.addColorStop(.65,'#8acdf4');grad.addColorStop(1,'#dcefff');g.fillStyle=grad;g.fillRect(0,0,W,H);
+for(let i=0;i<14;i++){const x=((i*197+time*(5+i%3))%1530)-125,y=105+(i*119)%570;g.globalAlpha=.23+(i%3)*.16;for(let j=0;j<5;j++)circle(x+j*35,y-Math.sin(j*Math.PI/4)*18,30+j%2*12,'#fff');}g.globalAlpha=1;
+function route(x,y,text){g.save();g.fillStyle='#102f50c4';g.fillRect(x-118,y-19,236,38);g.strokeStyle='#d9efff';g.strokeRect(x-118,y-19,236,38);g.restore();label(text,x,y+5);}
+for(const r of skyRoutes57)route(r.x,r.y,r.arrow+' '+places[r.id]);
+route(640,570,'E · Return: '+places[skyOrigin57]);if(!future)route(1020,135,'E · Hidden Mountain');drawNimbus();
+if(skyMounted57){if(ready(nimbusImage))drawNewAsset(nimbusImage,p.x,p.y+8,36);const prev=p.fly;p.fly=false;actor(p,0,'Goku');p.fly=prev;}else actor(p,0,'Goku');
+for(const id of ['hud','quest','msg'])document.getElementById(id).style.visibility='visible';
+document.querySelector('#hud b').textContent='GOKU · '+(future?'FUTURE · ':'')+'SKY';document.querySelector('#hp').max=maxHP;document.querySelector('#ki').max=maxKi;document.querySelector('#hp').value=p.hp;document.querySelector('#ki').value=p.ki;document.querySelector('#stats').textContent=skyMounted57?'Riding Nimbus · no Ki cost':'Flying · '+(ssActive?'Super Saiyan':'Normal form');document.querySelector('#quest').textContent='Choose a descent route';document.querySelector('#msg').textContent=noticeUntil>time?notice:'Fly into a labeled route · E near Nimbus or return marker · F to switch flight';
+};
