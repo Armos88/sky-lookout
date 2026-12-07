@@ -329,11 +329,47 @@ function trimmedFrame69(im,row,frame){
  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,x,y,w,h,0,0,w,h);
  let l=w,r=-1,t=h,b=-1;try{const d=ctx.getImageData(0,0,w,h).data;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>100){l=Math.min(l,i);r=Math.max(r,i);t=Math.min(t,j);b=Math.max(b,j);}}catch{}if(r<l){l=0;t=0;r=w-1;b=h-1;}return cache[key]={x:x+l,y:y+t,w:r-l+1,h:b-t+1,cellBottom:y+h};
 }
-function matchedAttack69(im,row,frame,x,y){
- if(!ready(im))return false;const a=trimmedFrame69(im,row,frame),ref=ssActive?ssArt:directionalSheet,base=ready(ref)?trimmedFrame69(ref,row,0):null,displayH=ssActive?70:60;const targetH=base?base.h/(ref.naturalHeight/4)*displayH:displayH*.92;const footGap=base?(base.cellBottom-base.y-base.h)/(ref.naturalHeight/4)*displayH:0;const idle=trimmedFrame69(im,row,0),scale=targetH/Math.max(1,idle.h),w=a.w*scale,h=a.h*scale;
- g.save();g.imageSmoothingEnabled=false;if(!p.fly){g.fillStyle='#0005';g.beginPath();g.ellipse(x,y,18,7,0,Math.PI*2);g.fill();}g.drawImage(im,a.x,a.y,a.w,a.h,x-w/2,y-footGap-h,w,h);g.restore();return true;
+/* v0.55.2: original pixel-art body, articulated attack limbs */
+const masterAttack70=new Map();
+function masterFrame70(row,kind,frame,gold){
+ const im=gold?ssArt:directionalSheet;if(!ready(im))return null;
+ const key=[gold,row,kind,frame].join(':');if(masterAttack70.has(key))return masterAttack70.get(key);
+ const cv=document.createElement('canvas');cv.width=96;cv.height=96;const q=cv.getContext('2d');q.imageSmoothingEnabled=false;
+ const cw=im.naturalWidth/4,ch=im.naturalHeight/4;
+ q.drawImage(im,0,row*ch,cw,ch,16,0,64,96);
+ // Articulate the existing sprite rather than substituting a larger character.
+ // All coordinates are in the original 64 x 96 walking cell.
+ const original=document.createElement('canvas');original.width=96;original.height=96;original.getContext('2d').drawImage(cv,0,0);
+ const side=row===1?-1:row===2?1:0,back=row===3;
+ const phase=[0,.52,1,.35][frame];
+ if(frame!==0){
+  if(kind==='kick'){
+   const sx=side===-1?28:side===1?49:row===3?34:48,sy=66,sw=16,sh=29;
+   // Retain supporting leg, hips, torso, head and hair. Move the sampled boot and trouser leg as one piece.
+   q.clearRect(sx,sy,sw,sh);
+   const foot=original.getContext('2d').getImageData(sx,sy,sw,sh);const limb=document.createElement('canvas');limb.width=sw;limb.height=sh;limb.getContext('2d').putImageData(foot,0,0);
+   q.save();q.translate(sx+sw/2,sy+3);
+   if(side)q.rotate(-side*phase*1.32);else q.translate(0,-phase*(back?15:11));
+   q.drawImage(limb,-sw/2,-3);q.restore();
+  }else{
+   // Sample the original fist and sleeve; use a short pixel-art extension at the shoulder.
+   const sx=side===-1?29:side===1?49:back?29:49,sy=43,sw=13,sh=21;
+   const limb=document.createElement('canvas');limb.width=sw;limb.height=sh;limb.getContext('2d').drawImage(original,sx,sy,sw,sh,0,0,sw,sh);
+   if(side){q.clearRect(sx,sy,sw,sh);q.save();q.translate(sx+sw/2,sy+4);q.rotate(-side*phase*1.35);q.drawImage(limb,-sw/2,-4);q.restore();}
+   else {q.drawImage(limb,sx+(back?-3:3)*phase,sy+(back?-8:7)*phase);}
+  }
+ }
+ masterAttack70.set(key,cv);return cv;
 }
-function attackPose59(x,y){if(meleeTime59<=0)return false;const key=(ssActive?'goku-ss':'goku')+'-'+meleeKind59,im=ready(refinedMelee69[key])?refinedMelee69[key]:combatArt59[key];const frame=Math.min(3,Math.max(0,Math.floor((1-meleeTime59/meleeLength59)*4)));return matchedAttack69(im,attackRow59,frame,x,y);}
+function matchedAttack69(im,row,frame,x,y){
+ const kind=meleeTime59>0?meleeKind59:'ki',cv=masterFrame70(row,kind,frame,ssActive);
+ if(!cv)return false;
+ const w=ssActive?56:40,h=ssActive?70:60;
+ g.save();g.imageSmoothingEnabled=false;
+ if(!p.fly){g.fillStyle='#0005';g.beginPath();g.ellipse(x,y,18,7,0,Math.PI*2);g.fill();}
+ g.drawImage(cv,x-w*.75,y-h,w*1.5,h);g.restore();return true;
+}
+function attackPose59(x,y){if(meleeTime59<=0)return false;const frame=Math.min(3,Math.max(0,Math.floor((1-meleeTime59/meleeLength59)*4)));return matchedAttack69(null,attackRow59,frame,x,y);}
 let fightStart68=null,fightConsumed68=false,fightBlocked68=false;
 function resetFight68(){fightStart68=null;fightConsumed68=false;fightBlocked68=keys.has('KeyF');}
 function meleeInput59(){
@@ -356,7 +392,6 @@ const attackPrior60=attackPose59;attackPose59=function(x,y){
  if(meleeTime59>0)return attackPrior60(x,y);
  if(!holding54&&kiPose59<=0)return false;
  const im=ssActive?kiSS60:kiNormal60;
- if(!ready(im))return false;
  const row=holding54?directionRow(p.dx,p.dy):kiRow60;
  const t=1-Math.max(0,Math.min(1,kiPose59/kiDuration60));
  const frame=holding54?1:t<.15?1:t<.8?2:3;
