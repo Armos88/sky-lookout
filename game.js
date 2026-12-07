@@ -390,7 +390,7 @@ const fanInteract63=interact;interact=function(){
  return fanInteract63();
 };
 const fanUpdate63=update;update=function(dt){const seen=drivingSeen62;fanNoticeTime63=Math.max(0,fanNoticeTime63-dt);fanUpdate63(dt);if(!seen&&drivingSeen62)discover63('driving','The driving lesson');};
-const fanDraw63=draw;draw=function(){fanDraw63();if(document.getElementById('hud').style.visibility==='hidden'||conversation)return;const stats=document.querySelector('#stats');if(stats)stats.textContent+=' · Secrets '+fanSecrets63.size+'/12';if(fanNoticeTime63>0){g.save();g.fillStyle='#17243ee8';g.fillRect(350,12,580,35);label(fanNotice63,640,35);g.restore();}};
+const fanDraw63=draw;draw=function(){fanDraw63();if(document.getElementById('hud').style.visibility==='hidden'||conversation)return;const stats=document.querySelector('#stats');if(stats)stats.textContent=stats.textContent.replace(/(?:\s*·\s*Secrets \d+\/\d+)+/g,'')+' · Secrets '+fanSecrets63.size+'/12';if(fanNoticeTime63>0){g.save();g.fillStyle='#17243ee8';g.fillRect(350,12,580,35);label(fanNotice63,640,35);g.restore();}};
 
 /* v0.54.5 fan discoveries */
 const ginyuArt64=new Image();ginyuArt64.src='./72-ginyu-pose.jpg';
