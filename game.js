@@ -199,3 +199,28 @@ for(const e of mountainDrones52){if(e.hp<=0)continue;const bob=Math.sin(mountain
 if(!mountainOrb52.taken){circle(mountainOrb52.x,mountainOrb52.y-8,12,'#ffb327');for(let j=0;j<4;j++)circle(mountainOrb52.x+Math.cos(j*Math.PI/2)*5,mountainOrb52.y-8+Math.sin(j*Math.PI/2)*5,2,'#b52219');label(mountainDrones52.some(e=>e.hp>0)?'Four-star ball · guarded':'E · Collect four-star ball',930,195);}
 actor(p,0,'Goku');for(const b of shots)circle(b.x,b.y,8,ssActive?'#ffe15c':'#42dfff');for(const b of mountainBolts52){circle(b.x,b.y,9,'#f64f87');circle(b.x,b.y,4,'#fff');}
 for(const id of ['hud','quest','msg'])document.getElementById(id).style.visibility='visible';document.querySelector('#hud b').textContent='GOKU · HIDDEN MOUNTAIN';document.querySelector('#hp').max=maxHP;document.querySelector('#ki').max=maxKi;document.querySelector('#hp').value=p.hp;document.querySelector('#ki').value=p.ki;document.querySelector('#stats').textContent=(ssActive?'Super Saiyan · ':'')+(p.fly?'Flying · evade pink blasts':'Grounded · recover Ki');document.querySelector('#quest').textContent='Guardians '+mountainDrones52.filter(e=>e.hp<=0).length+'/2 · Dragon Balls '+balls+'/7';document.querySelector('#msg').textContent=noticeUntil>time?notice:mountainOrb52.taken?'Mountain discovered · return south':'Shift to fly · Space to attack airborne guardians';};
+
+/* v0.51.1: unified animated flight aura */
+const groundedActor53=actor;
+actor=function(a,i,name){
+ if(a!==p||!p.fly)return groundedActor53(a,i,name);
+ const gold=ssActive, lift=46+Math.sin(time*7)*4, cy=p.y-lift-34;
+ const moving=['KeyA','KeyD','KeyW','KeyS','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].some(k=>keys.has(k));
+ g.save();
+ g.fillStyle='rgba(0,0,0,.32)';g.beginPath();g.ellipse(p.x,p.y,22,7,0,0,Math.PI*2);g.fill();
+ const glow=g.createRadialGradient(p.x,cy,8,p.x,cy,54);
+ glow.addColorStop(0,gold?'rgba(255,236,130,.12)':'rgba(155,238,255,.12)');
+ glow.addColorStop(.65,gold?'rgba(255,185,25,.30)':'rgba(25,160,255,.30)');glow.addColorStop(1,'rgba(0,0,0,0)');
+ g.fillStyle=glow;g.fillRect(p.x-58,cy-58,116,116);
+ g.strokeStyle=gold?'#ffdb42':'#58caff';g.shadowColor=gold?'#ffb521':'#159cff';g.shadowBlur=14;g.lineWidth=3;
+ g.beginPath();for(let j=0;j<=32;j++){const t=j*Math.PI/16,r=1+.07*Math.sin(j*2.2+time*13);const x=p.x+29*r*Math.cos(t),y=cy+43*r*Math.sin(t);if(j===0)g.moveTo(x,y);else g.lineTo(x,y);}g.closePath();g.stroke();g.shadowBlur=0;
+ for(let j=0;j<8;j++){const t=j*Math.PI/4+time*.7;const d=31+5*Math.sin(time*8+j);g.globalAlpha=.5+.4*Math.sin(time*9+j)**2;g.fillStyle=gold?'#fff3a0':'#b6eeff';g.fillRect(p.x+Math.cos(t)*d,cy+Math.sin(t)*d*1.4,2,4);}
+ g.globalAlpha=1;
+ if(moving){g.strokeStyle=gold?'#ffe68a':'#a8eaff';g.globalAlpha=.55;g.lineWidth=2;for(let j=-1;j<=1;j++){const x=p.x-p.dx*35+j*p.dy*9,y=cy-p.dy*35-j*p.dx*9;g.beginPath();g.moveTo(x,y);g.lineTo(x-p.dx*25,y-p.dy*25);g.stroke();}g.globalAlpha=1;}
+ g.imageSmoothingEnabled=false;
+ if(gold&&ready(ssArt)){const w=ssArt.naturalWidth/4,h=ssArt.naturalHeight/4;g.drawImage(ssArt,0,directionRow(p.dx,p.dy)*h,w,h,p.x-28,p.y-70-lift,56,70);}
+ else if(directionalSheet.complete&&directionalSheet.naturalWidth>=256&&directionalSheet.naturalHeight>=384){g.drawImage(directionalSheet,0,directionRow(p.dx,p.dy)*96,64,96,p.x-20,p.y-60-lift,40,60);}
+ else if(ready(sprites[0])){const im=sprites[0],h=60,w=h*im.naturalWidth/im.naturalHeight;g.drawImage(im,p.x-w/2,p.y-h-lift,w,h);}
+ else circle(p.x,cy,15,'orange');
+ g.restore();label(gold?'Super Saiyan · Flying':'Goku · Flying',p.x,p.y-84-lift);
+};
