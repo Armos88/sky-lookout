@@ -378,11 +378,35 @@ function drawNative72(row,kind,frame,x,y,gold){
  const cw=im.naturalWidth/4,ch=96,w=gold?56:40,h=gold?70:60;
  g.save();g.imageSmoothingEnabled=false;g.drawImage(im,Math.max(0,Math.min(3,frame))*cw,row*ch,cw,ch,x-w*.75,y-h,w*1.5,h);g.restore();return true;
 }
+/* v0.55.8: two-leg kick composed from original walking cells.
+   Preserve the upper body; replace the entire lower body during the kick,
+   never overlay an extra limb on the original standing legs. */
+const kickFrames73=new Map();
+function kickFrame73(row,frame,gold){
+ const im=gold?ssArt:directionalSheet;if(!ready(im))return null;
+ const key=[row,frame,gold].join(':');if(kickFrames73.has(key))return kickFrames73.get(key);
+ const cv=document.createElement('canvas');cv.width=96;cv.height=96;const q=cv.getContext('2d');q.imageSmoothingEnabled=false;
+ const cw=im.naturalWidth/4,ch=im.naturalHeight/4;
+ q.drawImage(im,0,row*ch,cw,ch,16,0,64,96);
+ if(frame){
+  // Use the walking atlas as the source for both legs; the stride already has exactly two.
+  // Replace the whole lower-body region, rather than copy a third leg over it.
+  const stride=frame===2?2:1, cut=61;
+  q.clearRect(0,cut,96,96-cut);
+  q.drawImage(im,stride*cw,row*ch+ch*cut/96,cw,ch*(96-cut)/96,16,cut,64,96-cut);
+ }
+ kickFrames73.set(key,cv);return cv;
+}
 function matchedAttack69(im,row,frame,x,y){
  const kind=meleeTime59>0?meleeKind59:holding54?'charge':'ki';
  const w=ssActive?56:40,h=ssActive?70:60;
  g.save();g.imageSmoothingEnabled=false;
  if(!p.fly){g.fillStyle='#0005';g.beginPath();g.ellipse(x,y,18,7,0,0,Math.PI*2);g.fill();}
+ if(kind==='kick'){
+ const pose=kickFrame73(row,frame,ssActive);
+ if(pose){g.drawImage(pose,x-w*.75,y-h,w*1.5,h);g.restore();return true;}
+ g.restore();return false;
+ }
  if(drawNative72(row,kind,frame,x,y,ssActive)){g.restore();return true;}
  const cv=masterFrame70(row,kind,frame,ssActive);if(!cv){g.restore();return false;}
  g.drawImage(cv,x-w*.75,y-h,w*1.5,h);g.restore();return true;
