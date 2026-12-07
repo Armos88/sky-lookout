@@ -366,7 +366,7 @@ function matchedAttack69(im,row,frame,x,y){
  if(!cv)return false;
  const w=ssActive?56:40,h=ssActive?70:60;
  g.save();g.imageSmoothingEnabled=false;
- if(!p.fly){g.fillStyle='#0005';g.beginPath();g.ellipse(x,y,18,7,0,Math.PI*2);g.fill();}
+ if(!p.fly){g.fillStyle='#0005';g.beginPath();g.ellipse(x,y,18,7,0,Math.PI*2,Math.PI*2);g.fill();}
  g.drawImage(cv,x-w*.75,y-h,w*1.5,h);g.restore();return true;
 }
 function attackPose59(x,y){if(meleeTime59<=0)return false;const frame=Math.min(3,Math.max(0,Math.floor((1-meleeTime59/meleeLength59)*4)));return matchedAttack69(null,attackRow59,frame,x,y);}
