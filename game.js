@@ -82,7 +82,7 @@ if(location.search.includes('test')){console.assert(directionRow(0,1)===0&&direc
 
 
 
-const titleScreen=document.getElementById('titleScreen'), titleMusic=document.getElementById('titleMusic'), musicButton=document.getElementById('musicToggle');document.getElementById('titleArt').src=bg.src;
+const titleScreen=document.getElementById('titleScreen'), titleMusic=document.getElementById('titleMusic'), musicButton=document.getElementById('musicToggle');const titleBackdrop65=document.getElementById('titleArt');titleBackdrop65.onerror=()=>{titleBackdrop65.onerror=null;titleBackdrop65.src=bg.src;};titleBackdrop65.src='./73-title-screen.jpg';
 function startGame(){gameStarted=true;keys.clear();pressed.clear();last=performance.now();titleScreen.hidden=true;document.querySelector('main').classList.remove('titleOpen');document.activeElement?.blur();}
 document.getElementById('startGame').onclick=startGame;document.getElementById('titleControls').onclick=()=>{const h=document.getElementById('titleHelp');h.hidden=!h.hidden;document.getElementById('titleControls').setAttribute('aria-expanded',String(!h.hidden));};titleMusic.onclick=()=>musicButton.click();new MutationObserver(()=>{titleMusic.textContent=musicButton.textContent;titleMusic.setAttribute('aria-pressed',musicButton.getAttribute('aria-pressed'));}).observe(musicButton,{attributes:true,childList:true,subtree:true});if(gameStarted)startGame();else document.getElementById('startGame').focus();
 
