@@ -235,12 +235,17 @@ actor=function(a,i,name){
  g.globalAlpha=1;
  if(moving){g.strokeStyle=gold?'#ffe68a':'#a8eaff';g.globalAlpha=.55;g.lineWidth=2;for(let j=-1;j<=1;j++){const x=p.x-p.dx*35+j*p.dy*9,y=cy-p.dy*35-j*p.dx*9;g.beginPath();g.moveTo(x,y);g.lineTo(x-p.dx*25,y-p.dy*25);g.stroke();}g.globalAlpha=1;}
  g.imageSmoothingEnabled=false;
- if(attackPose59(p.x,p.y-lift)){} else if(ready(gold?ssFlight58:normalFlight58)){const im=gold?ssFlight58:normalFlight58,w=im.naturalWidth/2,h=im.naturalHeight/4;g.drawImage(im,(moving?1:0)*w,directionRow(p.dx,p.dy)*h,w,h,p.x-42,p.y-76-lift,84,76);}
+ if(attackPose59(p.x,p.y-lift)){} else if(ready(gold?ssArt:directionalSheet)){
+ const row=directionRow(p.dx,p.dy),cv=masterFrame70(row,'hover',0,gold),w=gold?56:40,h=gold?70:60;
+ g.save();g.translate(p.x,p.y-lift-h*.5);
+ if(moving){const tilt=row===1?-.52:row===2?.52:0;g.rotate(tilt);}
+ g.drawImage(cv,-w*.75,-h*.5,w*1.5,h);g.restore();
+ }
  else if(gold&&ready(ssArt)){const w=ssArt.naturalWidth/4,h=ssArt.naturalHeight/4;g.drawImage(ssArt,0,directionRow(p.dx,p.dy)*h,w,h,p.x-28,p.y-70-lift,56,70);}
  else if(directionalSheet.complete&&directionalSheet.naturalWidth>=256&&directionalSheet.naturalHeight>=384){g.drawImage(directionalSheet,0,directionRow(p.dx,p.dy)*96,64,96,p.x-20,p.y-60-lift,40,60);}
  else if(ready(sprites[0])){const im=sprites[0],h=60,w=h*im.naturalWidth/im.naturalHeight;g.drawImage(im,p.x-w/2,p.y-h-lift,w,h);}
  else circle(p.x,cy,15,'orange');
- g.restore();label(gold?'Super Saiyan · Flying':'Goku · Flying',p.x,p.y-84-lift);
+ g.restore();label(gold?'Super Saiyan · Flying':'Goku · Flying',p.x,p.y-(gold?78:65)-lift);
 };
 
 /* v0.52 Kamehameha */
