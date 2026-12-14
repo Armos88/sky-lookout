@@ -191,12 +191,12 @@ function toggleFlight51(){if(p.fly){land51();sound(420);return;}if(!flightOutdoo
 const flightAllowed51=allowed;allowed=function(x,y){if(p.fly&&flightOutdoors51()){if(namek)return x>(arena50?65:110)&&x<(arena50?1210:1190)&&y>260&&y<680;if(rural)return x>35&&x<1220&&y>240&&y<690;}return flightAllowed51(x,y);};
 const flightInteract51=interact;interact=function(){const orb=!namek&&!inside&&!room&&!lab&&!future?nearbyOrb():null;if(orb&&p.fly&&!conversation&&!travel&&!choosing&&!summon&&!wishOpen){collect(orb);return;}flightInteract51();if(p.fly&&!flightOutdoors51())land51();};
 const flightUpdate51=update;update=function(dt){flightUpdate51(dt);if(p.fly&&!flightOutdoors51())land51();};
-const flightDraw51=draw;draw=function(){flightDraw51();if(p.fly&&!travel&&!spaceTrip&&!friezaScene&&!aftermath&&!transformScene&&!saibaScene&&!gohanScene&&!summon&&!wishOpen&&!conversation){document.querySelector('#stats').textContent=(ssActive?'Super Saiyan · ':'')+'Flying · F / Shift to land';}};
+const flightDraw51=draw;draw=function(){flightDraw51();if(p.fly&&!travel&&!spaceTrip&&!friezaScene&&!aftermath&&!transformScene&&!saibaScene&&!gohanScene&&!summon&&!wishOpen&&!conversation){document.querySelector('#stats').textContent=(ssActive?'Super Saiyan · ':'')+'Flying · Shift to land';}};
 
 /* v0.51: Hidden mountain and aerial combat. Nimbus remains regional travel. */
 let mountain52=false,mountainClock52=0,mountainBolts52=[],mountainHint52=false;
 const mountainOrb52=orbs[3];mountainOrb52.mountain=true;mountainOrb52.area=4;mountainOrb52.x=960;mountainOrb52.y=115;
-const mountainDrones52=[{x:350,y:300,hp:60,max:60,cool:1,phase:0},{x:880,y:350,hp:60,max:60,cool:2,phase:2}];
+const mountainDrones52=[{x:350,y:300,hp:60,max:60,cool:1,phase:0,s:3},{x:880,y:350,hp:60,max:60,cool:2,phase:2,s:4}];
 function mountainQuiet52(){return !future&&!namek&&!inside&&!room&&!lab&&!sonHouse&&!guruInside&&!guruApproach&&!travel&&!spaceTrip&&!conversation&&!choosing&&!wishOpen&&!summon&&!saibaScene&&!friezaScene&&!aftermath&&!gohanScene&&!transformScene;}
 function enterMountain52(){mountain52=true;p.x=340;p.y=450;shots=[];mountainBolts52=[];keys.clear();pressed.clear();say('Hidden Mountain · defeat the aerial guardians and recover the Dragon Ball.');}
 function exitMountain52(){mountain52=false;p.x=640;p.y=205;p.fly=true;shots=[];mountainBolts52=[];keys.clear();pressed.clear();say('Returned to Mount Paozu. Nimbus is available below.');}
@@ -204,18 +204,29 @@ const allowed52=allowed;allowed=function(x,y){if(mountain52)return p.fly?x>65&&x
 const nearNimbus52=nearNimbus;nearNimbus=function(){return !mountain52&&nearNimbus52();};
 const interact52=interact;interact=function(){if(mountain52){if(conversation)return;if(dist(p,icarus55)<85){p.ki=maxKi;openDialogue('Icarus',gohanJoined?'Icarus chirps excitedly at the sight of Gohan. Gohan: Icarus! I missed you!':'Icarus chirps and happily flaps his wings. Your Ki is restored.');return;}if(p.y>425&&p.y<500&&Math.abs(p.x-340)<100){exitMountain52();return;}if(p.fly&&dist(p,mountainOrb52)<65&&!mountainOrb52.taken){if(mountainDrones52.some(e=>e.hp>0)){say('Defeat the aerial guardians first.');return;}collect(mountainOrb52);return;}say('Fly to the ledge after defeating the guardians. Return south to leave.');return;}if(home&&p.fly&&mountainQuiet52()&&p.y<180&&Math.abs(p.x-640)<160){enterMountain52();return;}interact52();};
 const update52=update;update=function(dt){if(!mountain52){update52(dt);return;}if(conversation){tickDialogue(dt);return;}time+=dt;mountainClock52+=dt;p.cd=Math.max(0,p.cd-dt);p.stun=Math.max(0,p.stun-dt);if((pressed.has('Shift')))toggleFlight51();if(pressed.has('KeyT')&&ssUnlocked)ssActive=!ssActive;let x=+(keys.has('KeyD')||keys.has('ArrowRight'))-+(keys.has('KeyA')||keys.has('ArrowLeft')),y=+(keys.has('KeyS')||keys.has('ArrowDown'))-+(keys.has('KeyW')||keys.has('ArrowUp'));if(x||y){let m=Math.hypot(x,y);p.dx=x/m;p.dy=y/m;let speed=p.fly?(ssActive?420:310):170;move(p.x+p.dx*speed*dt,p.y+p.dy*speed*dt);}p.ki=Math.max(0,Math.min(maxKi,p.ki+dt*12));meleeInput59();chargeInput54();if(pressed.has('KeyB')&&p.beans){p.beans--;p.hp=maxHP;}if(pressed.has('KeyE'))interact();pressed.clear();if(!mountain52)return;
-for(const b of shots){if(b.melee&&b.reach74){b.x=p.x+b.dx*b.reach74;b.y=p.y-20+b.dy*b.reach74;}b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;for(const e of mountainDrones52){if(e.hp>0&&b.life>0&&p.fly&&Math.hypot(b.x-e.x,b.y-e.y+20)<(b.charged?60:38)){e.hp=Math.max(0,e.hp-blastDamage54(b,ssActive?38:18));b.life=0;sound(160);if(e.hp===0&&mountainDrones52.every(e=>e.hp===0))say('Guardians defeated! Fly to the four-star Dragon Ball.');}}}shots=shots.filter(b=>b.life>0);
-for(const e of mountainDrones52){if(e.hp<=0)continue;const d=dist(e,p)||1;if(p.fly&&d<330){if(d>130){e.x+=(p.x-e.x)/d*85*dt;e.y+=(p.y-e.y)/d*85*dt;}e.cool-=dt;if(e.cool<=0){e.cool=1.8;mountainBolts52.push({x:e.x,y:e.y-20,vx:(p.x-e.x)/d*240,vy:(p.y-e.y)/d*240,life:2.2});}}}
+for(const b of shots){
+ const ox=b.x,oy=b.y;
+ if(b.melee&&b.reach74){b.x=p.x+b.dx*b.reach74;b.y=p.y-20+b.dy*b.reach74;}else{b.x+=b.vx*dt;b.y+=b.vy*dt;}
+ b.life-=dt;
+ for(const e of mountainDrones52){
+ if(e.hp<=0||b.life<=0||(!p.fly&&b.melee))continue;
+ const hit=b.melee?guardianMelee75(p,e,b):guardianSweep75(ox,oy,b.x,b.y,e.x,e.y-20,b.charged?65:46);
+ if(!hit)continue;
+ e.hp=Math.max(0,e.hp-blastDamage54(b,ssActive?38:18));b.life=0;e.flash75=.18;e.cool=Math.max(e.cool,.35);sound(160);
+ if(mountainDrones52.every(e=>e.hp===0))say('Guardians defeated! Fly to the four-star Dragon Ball.');
+ }
+}shots=shots.filter(b=>b.life>0);
+for(const e of mountainDrones52){if(e.hp<=0)continue;e.flash75=Math.max(0,(e.flash75||0)-dt);const d=dist(e,p)||1;if(p.fly&&d<420){if(d>52){const step=Math.min(d-52,105*dt);e.x+=(p.x-e.x)/d*step;e.y+=(p.y-e.y)/d*step;}e.cool-=dt;if(e.cool<=0){e.cool=1.8;const n=dist(e,p)||1;mountainBolts52.push({x:e.x,y:e.y-20,vx:(p.x-e.x)/n*240,vy:(p.y-e.y)/n*240,life:2.2});}}}
 for(const b of mountainBolts52){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;if(p.fly&&b.life>0&&Math.hypot(p.x-b.x,p.y-20-b.y)<29){p.hp-=9;b.life=0;sound(100);}}mountainBolts52=mountainBolts52.filter(b=>b.life>0);if(p.hp<=0){p.hp=maxHP;p.ki=maxKi;p.fly=false;p.x=340;p.y=450;shots=[];mountainBolts52=[];for(const e of mountainDrones52)if(e.hp>0)e.hp=e.max;say('Recovered on the mountain landing platform.');}};
 const draw52=draw;draw=function(){if(!mountain52){draw52();if(home&&mountainQuiet52()){label('↑ Hidden mountain trail · flight required',640,135);if(p.fly&&p.y<220&&Math.abs(p.x-640)<160)label('E · Explore mountain',640,180);}return;}
 if(ready(mountainArt55)){g.drawImage(mountainArt55,0,0,W,H);}else{const grad=g.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#4e95c4');grad.addColorStop(1,'#e3e9cf');g.fillStyle=grad;g.fillRect(0,0,W,H);
 for(let i=0;i<9;i++){const x=i*190-110,y=205+(i*73)%150;g.fillStyle=i%2?'#647d87':'#8ca8ac';g.beginPath();g.moveTo(x-180,610);g.lineTo(x,y);g.lineTo(x+180,610);g.fill();g.fillStyle='#e5e9dd';g.beginPath();g.moveTo(x-48,y+105);g.lineTo(x,y);g.lineTo(x+54,y+105);g.lineTo(x+5,y+72);g.fill();}
 for(let i=0;i<7;i++){g.globalAlpha=.22;circle((i*211+mountainClock52*6)%1350,400+i%3*45,75,'#fff');}g.globalAlpha=1;
 g.fillStyle='#4c5d55';g.beginPath();g.moveTo(390,720);g.lineTo(445,520);g.lineTo(830,520);g.lineTo(900,720);g.fill();rect(445,510,385,30,'#89a35d');rect(860,240,145,20,'#718f52');}label('E · Return to Mount Paozu',340,480);drawIcarus55();
-for(const e of mountainDrones52){if(e.hp<=0)continue;const bob=Math.sin(mountainClock52*5+e.phase)*6;g.save();g.translate(e.x,e.y-24+bob);g.fillStyle='#303c50';g.beginPath();g.ellipse(0,0,24,16,0,0,Math.PI*2);g.fill();rect(-33,-5,66,7,'#9caac0');circle(0,-2,9,'#ff6867');g.strokeStyle='#8df7ff';g.lineWidth=2;g.beginPath();g.ellipse(0,16,19,5,0,0,Math.PI*2);g.stroke();g.restore();rect(e.x-28,e.y-58,56,5,'#512532');rect(e.x-28,e.y-58,56*e.hp/e.max,5,'#ff6464');label('Aerial guardian',e.x,e.y-68);}
+for(const e of mountainDrones52){if(e.hp<=0)continue;const lift=46+Math.sin(mountainClock52*5+e.phase)*4;g.save();g.globalAlpha=e.flash75>0?.65:1;actor({x:e.x,y:e.y-lift},e.s);g.restore();rect(e.x-28,e.y-lift-69,56,5,'#512532');rect(e.x-28,e.y-lift-69,56*e.hp/e.max,5,'#ff6464');label('Aerial guardian',e.x,e.y-lift-80);}
 if(!mountainOrb52.taken){circle(mountainOrb52.x,mountainOrb52.y-8,12,'#ffb327');for(let j=0;j<4;j++)circle(mountainOrb52.x+Math.cos(j*Math.PI/2)*5,mountainOrb52.y-8+Math.sin(j*Math.PI/2)*5,2,'#b52219');label(mountainDrones52.some(e=>e.hp>0)?'Four-star ball · guarded':'E · Collect four-star ball',960,82);}
-actor(p,0,'Goku');for(const b of shots)if(!b.melee)circle(b.x,b.y-(b.visualLift74||0),8,ssActive?'#ffe15c':'#42dfff');for(const b of mountainBolts52){circle(b.x,b.y,9,'#f64f87');circle(b.x,b.y,4,'#fff');}
-for(const id of ['hud','quest','msg'])document.getElementById(id).style.visibility='visible';document.querySelector('#hud b').textContent='GOKU · HIDDEN MOUNTAIN';document.querySelector('#hp').max=maxHP;document.querySelector('#ki').max=maxKi;document.querySelector('#hp').value=p.hp;document.querySelector('#ki').value=p.ki;document.querySelector('#stats').textContent=(ssActive?'Super Saiyan · ':'')+(p.fly?'Flying · evade pink blasts':'Grounded · recover Ki');document.querySelector('#quest').textContent='Guardians '+mountainDrones52.filter(e=>e.hp<=0).length+'/2 · Dragon Balls '+balls+'/7';document.querySelector('#msg').textContent=noticeUntil>time?notice:mountainOrb52.taken?'Mountain discovered · return south':'F / Shift to fly · Space to attack airborne guardians';};
+actor(p,0,'Goku');for(const b of shots)if(!b.melee)circle(b.x,b.y-(b.visualLift74||0),8,ssActive?'#ffe15c':'#42dfff');for(const b of mountainBolts52){circle(b.x,b.y-46,9,'#f64f87');circle(b.x,b.y-46,4,'#fff');}
+for(const id of ['hud','quest','msg'])document.getElementById(id).style.visibility='visible';document.querySelector('#hud b').textContent='GOKU · HIDDEN MOUNTAIN';document.querySelector('#hp').max=maxHP;document.querySelector('#ki').max=maxKi;document.querySelector('#hp').value=p.hp;document.querySelector('#ki').value=p.ki;document.querySelector('#stats').textContent=(ssActive?'Super Saiyan · ':'')+(p.fly?'Flying · evade pink blasts':'Grounded · recover Ki');document.querySelector('#quest').textContent='Guardians '+mountainDrones52.filter(e=>e.hp<=0).length+'/2 · Dragon Balls '+balls+'/7';document.querySelector('#msg').textContent=noticeUntil>time?notice:mountainOrb52.taken?'Mountain discovered · return south':'Shift to fly · F to fight · Space for Ki blasts';};
 
 /* v0.51.1: unified animated flight aura */
 const groundedActor53=actor;
@@ -240,27 +251,33 @@ actor=function(a,i,name){
 let kameUnlocked54=false,charge54=0,holding54=false,chargeDt54=0,chargeCalled54=false;
 function blastDamage54(b,base){return Math.round((b.melee?b.power:b.charged?b.power:base)*(potential?1.1:1)*(stronger?1.25:1));}
 
-let blastTap67=-Infinity,blastDown67=-Infinity,blastDouble67=false,blastBlocked67=false;
-function resetBlast67(){holding54=false;charge54=0;blastTap67=-Infinity;blastDown67=-Infinity;blastDouble67=false;blastBlocked67=keys.has('Space');}
+let blastTap67=-Infinity,blastDown67=-Infinity,blastDouble67=false,blastBlocked67=false,beamPending75=null;
+function resetBlast67(){holding54=false;charge54=0;blastTap67=-Infinity;blastDown67=-Infinity;blastDouble67=false;beamPending75=null;blastBlocked67=keys.has('Space');}
 function chargeInput54(){
  chargeCalled54=true;
  const down=keys.has('Space'),now=performance.now();
- if(meleeTime59>0||room==='house'||sonHouse){resetBlast67();return;}
+ if(room==='house'||sonHouse||p.stun){resetBlast67();return;}
  if(blastBlocked67){if(!down)blastBlocked67=false;return;}
- if(!kameUnlocked54){if(down||pressed.has('Space'))fire();return;}
+ if(beamPending75&&p.cd<=0&&!meleeTime59){const duration=beamPending75.duration;beamPending75=null;launchBeam75(duration);return;}
+ if(!kameUnlocked54){if(!meleeTime59&&(down||pressed.has('Space')))fire();return;}
  if(down){
-  if(blastDown67===-Infinity){blastDown67=now;blastDouble67=now-blastTap67<=350;blastTap67=-Infinity;holding54=blastDouble67;charge54=0;}
-  if(blastDouble67){charge54=Math.min(2.5,charge54+chargeDt54);return;}
-  fire();return;
+  if(blastDown67===-Infinity){blastDown67=now;blastDouble67=now-blastTap67<=650;blastTap67=-Infinity;holding54=blastDouble67;charge54=0;}
+  if(blastDouble67){charge54=Math.min(2.5,Math.max(charge54+chargeDt54,(now-blastDown67)/1000));return;}
+  if(!meleeTime59)fire();return;
  }
- if(blastDown67===-Infinity){if(pressed.has('Space')){fire();blastTap67=now;}return;}
- const duration=charge54,wasDouble=blastDouble67,shortTap=now-blastDown67<=250;
+ if(blastDown67===-Infinity){if(pressed.has('Space')){if(!meleeTime59)fire();blastTap67=now;}return;}
+ const duration=charge54,wasDouble=blastDouble67,shortTap=now-blastDown67<=400;
  blastDown67=-Infinity;blastDouble67=false;holding54=false;charge54=0;
  if(!wasDouble){blastTap67=shortTap?now:-Infinity;return;}
- if(duration<1){fire();return;}
+ if(duration<.95){blastTap67=now;if(!meleeTime59)fire();return;}
+ blastTap67=-Infinity;
  if(p.ki<35){say('Kamehameha requires 35 Ki.');return;}
- if(p.cd>0){say('Recover before firing again.');return;}
- p.ki-=35;p.cd=.9;shots.push({x:p.x+p.dx*20,y:p.y-20+p.dy*20,vx:p.dx*760,vy:p.dy*760,life:1.45,visualLift74:12+(p.fly?46:0),charged:true,power:Math.round((ssActive?85:55)+(duration-1)*(ssActive?30:20))});kiPose59=.55;kiDuration60=.55;kiRow60=directionRow(p.dx,p.dy);sound(440);say('KAMEHAMEHA!');
+ if(p.cd>0||meleeTime59>0){beamPending75={duration};return;}
+ launchBeam75(duration);
+}
+function launchBeam75(duration){
+ if(p.ki<35)return false;
+ p.ki-=35;p.cd=.45;shots.push({x:p.x+p.dx*20,y:p.y-20+p.dy*20,vx:p.dx*760,vy:p.dy*760,life:1.45,visualLift74:12+(p.fly?46:0),charged:true,power:Math.round((ssActive?85:55)+(Math.max(1,duration)-1)*(ssActive?30:20))});kiPose59=.55;kiDuration60=.55;kiRow60=directionRow(p.dx,p.dy);sound(440);say('KAMEHAMEHA!');return true;
 }
 const chargeUpdate54=update;update=function(dt){chargeDt54=Math.min(.1,dt);chargeCalled54=false;chargeUpdate54(dt);if(!chargeCalled54||conversation||travel||spaceTrip||friezaScene||aftermath||transformScene||saibaScene||gohanScene||wishOpen||choosing)resetBlast67();};
 window.addEventListener('blur',resetBlast67);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetBlast67();});
@@ -482,3 +499,6 @@ const chamberUpdate66=update;update=function(dt){const wasTraining=room==='chamb
 const chamberDraw66=draw;draw=function(){chamberDraw66();if(room==='chamber'&&!future&&!namek&&!sky57&&!mountain52&&!gohanScene&&document.getElementById('hud').style.visibility!=='hidden'&&!(gohanJoined&&!gohanSS)){document.querySelector('#quest').textContent=chamberReward66?'Time Chamber training complete · +25 maximum HP':'Time Chamber training · '+trainingEnemies.filter(e=>e.hp<=0).length+'/6 defeated';}if(!future&&!home&&!corp&&!island&&!rural&&!inside&&!room&&!namek&&!sky57&&!mountain52&&!travel&&!spaceTrip&&!summon&&!wishOpen&&!chamberReward66&&document.getElementById('hud').style.visibility!=='hidden'){document.querySelector('#quest').textContent='Speak to Kami · Train in the Time Chamber';}};
 
 window.addEventListener('blur',resetFight68);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetFight68();});
+
+function guardianSweep75(ax,ay,bx,by,x,y,r){const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-ax-t*dx,y-ay-t*dy)<=r;}
+function guardianMelee75(p,e,b){const dx=e.x-p.x,dy=e.y-p.y;return Math.hypot(dx,dy)<=(b.kick?100:83)&&dx*b.dx+dy*b.dy>=-18;}
